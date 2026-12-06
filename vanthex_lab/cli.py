@@ -8,10 +8,22 @@ from .engine import SimulationEngine
 from .model import SimulationConfig
 
 
+PRESETS: dict[str, dict[str, int | float]] = {
+    "low": {"hosts": 8, "steps": 6, "spread": 0.15, "threshold": 4},
+    "medium": {"hosts": 16, "steps": 10, "spread": 0.35, "threshold": 5},
+    "high": {"hosts": 24, "steps": 12, "spread": 0.65, "threshold": 6},
+}
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="vanthex-lab",
         description="Run a safe, in-memory malware-behavior simulation."
+    )
+    parser.add_argument(
+        "--preset",
+        choices=sorted(PRESETS.keys()),
+        help="optional simulation intensity preset (low, medium, high)",
     )
     parser.add_argument("--hosts", type=int, default=12, help="number of synthetic hosts")
     parser.add_argument("--steps", type=int, default=8, help="maximum simulation ticks")
@@ -24,11 +36,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    preset = PRESETS.get(args.preset, {}) if args.preset else {}
     config = SimulationConfig(
-        host_count=args.hosts,
-        steps=args.steps,
-        spread_probability=args.spread,
-        detection_threshold=args.threshold,
+        host_count=int(preset.get("hosts", args.hosts)),
+        steps=int(preset.get("steps", args.steps)),
+        spread_probability=float(preset.get("spread", args.spread)),
+        detection_threshold=int(preset.get("threshold", args.threshold)),
         seed=args.seed,
     )
     try:

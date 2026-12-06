@@ -37,6 +37,14 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("configuration error", buf.getvalue())
 
+    def test_cli_preset_high_runs_cleanly(self) -> None:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = main(["--preset", "high", "--seed", "42"])
+        self.assertEqual(code, 0)
+        data = json.loads(buf.getvalue())
+        self.assertEqual(data["config"]["host_count"], 24)
+
 
 if __name__ == "__main__":
     unittest.main()
