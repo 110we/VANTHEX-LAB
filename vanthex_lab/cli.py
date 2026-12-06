@@ -22,8 +22,8 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main() -> int:
-    args = build_parser().parse_args()
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
     config = SimulationConfig(
         host_count=args.hosts,
         steps=args.steps,
@@ -40,6 +40,7 @@ def main() -> int:
     rendered = json.dumps(report, indent=2, sort_keys=True)
     if args.report:
         # Writes only the explicitly selected report file.
+        args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(rendered + "\n", encoding="utf-8")
         print(f"report written: {args.report}")
     else:
