@@ -58,3 +58,7 @@ vanthex-lab --help     # 查看子命令
 python -m pytest -q    # 运行测试
 ```
 android-companion/ 为 Android 侧配套界面，可单独查看。
+
+## 发行版
+
+- 最新正式发行版：[`v1.0.0`](https://github.com/110we/VANTHEX-LAB/releases/tag/v1.0.0)（含完整发行包与 `SHA256SUMS.txt` 校验清单）。
