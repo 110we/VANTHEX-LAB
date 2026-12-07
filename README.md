@@ -47,6 +47,10 @@ No real malware code, exploit, persistence mechanism, credential collection, eva
 - `vanthex_lab/cli.py` — command-line interface.
 - `tests/` — unit tests.
 
+## Android lab companion
+
+The repository now includes the `android-app/` Android research console (merged from `android-lab-companion`), featuring bounded BLE advertisement discovery and a read-only private-LAN TCP/5555 exposure check. The LAN check is limited to the first 32 hosts of an operator-entered private `/24` prefix and does not send ADB protocol data, pair, authenticate, or execute commands.
+
 ## 使用方法
 
 要求 Python 3.10+，无第三方依赖：
@@ -55,10 +59,10 @@ git clone https://github.com/110we/VANTHEX-LAB.git
 cd VANTHEX-LAB
 pip install -e .
 vanthex-lab --help     # 查看子命令
-python -m pytest -q    # 运行测试
+python -m unittest discover -s tests -v
 ```
-android-companion/ 为 Android 侧配套界面，可单独查看。
+`android-app/` 与 `android-companion/` 为 Android 侧配套界面与研究控制台源码。
 
 ## 发行版
 
-- 最新正式发行版：[`v1.0.0`](https://github.com/110we/VANTHEX-LAB/releases/tag/v1.0.0)（含完整发行包与 `SHA256SUMS.txt` 校验清单）。
+- 最新正式发行版：[`v1.1.0`](https://github.com/110we/VANTHEX-LAB/releases/tag/v1.1.0)（含完整模拟引擎、Android 配套控制台源码与 `SHA256SUMS.txt` 校验清单）。
